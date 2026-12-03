@@ -52,3 +52,18 @@
   - `.ai/tasks/LOCAL-MOCK-1/implementation_plan_1.md` шаг 5
 - **Open questions:**
   - рисовать ли Hub в UI-сетке
+
+## [2026-12-03] task-update LOCAL-MOCK-1 step 6 wiki checkpoint
+
+- **Type:** task-update
+- **Summary:** Checkpoint MVP: protocol handshake+events+runbook, overview limits, unit AAA на layout/events/register.
+- **Updated pages:**
+  - `protocol/controller-ws.md`
+  - `product/overview.md`
+  - `index.md`
+  - `log.md`
+- **Sources:**
+  - `server/*`, `src/shared/layout-contract/*`, `src/shared/controller-events/*`
+  - `.ai/tasks/LOCAL-MOCK-1/implementation_plan_1.md` шаг 6
+- **Open questions:**
+  - Hub в UI-сетке — по-прежнему открыт

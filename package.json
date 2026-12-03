@@ -9,8 +9,11 @@
     "server": "node --experimental-strip-types ./server/main.ts",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "ts:check": "vue-tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
+    "ts:check": "vue-tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
+
   "dependencies": {
     "@lucide/vue": "^1.87.0",
     "@vueuse/core": "^15.1.0",
@@ -32,6 +35,7 @@
     "tailwindcss": "^4.1.16",
     "typescript": "~5.7.3",
     "vite": "^6.2.0",
+    "vitest": "^5.1.2",
     "vue-tsc": "^2.2.8"
   },
   "allowScripts": {

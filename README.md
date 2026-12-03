@@ -42,5 +42,6 @@ UI: Vue 3 + Tailwind 4 + **shadcn-vue** (`src/shared/ui`).
 
 ```bash
 npm run ts:check
+npm run test
 npm run build
 ```

@@ -2,18 +2,23 @@
 
 ## Назначение
 
-Статус: требует заполнения
-
-Десктопное/браузерное приложение для имитации аппаратных модулей пульта (Goose, Handset и далее) при разработке dealing-console на ПК без железа.
+Десктопное/браузерное приложение для имитации аппаратных модулей пульта (Goose, Handset) при разработке dealing-console на ПК без железа.
 
 ## Текущее понимание
 
-- UI: сетка 1–6 **равных** колонок; слоты Goose / Handset, DnD, persist в localStorage.
-- Стек: Vue 3 + Vite + Pinia + localStorage (не Electron).
-- Mock = WebSocket **server** на `127.0.0.1:8765` (подмена SODS).
+- UI: Vite + Vue 3 + Pinia + Tailwind + **shadcn-vue**; сетка **1–6 равных** колонок; слоты Goose / Handset; DnD; persist localStorage.
+- Mock = WebSocket **server** на `127.0.0.1:8765` (подмена SODS) + HTTP `/layout`, `/event`.
+- Запуск: `npm run dev:all`.
 - Handshake полный (register + sysinfo/modulesinfo/netinfo); LED-команды no-op.
-- MVP: клик = pressed→released → dealing-console; обратно LED UI позже.
-- Контракт: WUI-5819 / docs в `.ai/knowledge/raw/WUI-5819/`.
+- MVP: клик = pressed→released (cradle: pickup/hangup) → broadcast в dealing-console.
+- Naming: `goose_L1` / `handset_R2`, audiolabel `L1_Goose` / `R1_Handset` — см. `../domain/module-layout.md`.
+
+## Ограничения MVP
+
+- Нет LED UI / визуальной обратной связи.
+- Hub не в UI-сетке (только в modulesinfo).
+- Нет hold/PTT-gestures.
+- Не держать одновременно ssh-forward реального `:8765`.
 
 ## Источники
 

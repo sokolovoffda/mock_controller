@@ -1,10 +1,10 @@
 # Project Wiki Index
 
-Статус: стартовый каркас. Страницы заполняются по мере стабильных решений.
+MVP LOCAL-MOCK-1: mock SODS на ПК (Goose/Handset UI + WS `:8765`).
 
 ## Product
 
-- `product/overview.md` — назначение mock-контроллера (placeholder).
+- `product/overview.md` — назначение, стек, ограничения MVP.
 
 ## Domain
 
@@ -12,7 +12,7 @@
 
 ## Backend / protocol
 
-- `protocol/controller-ws.md` — mock WS `:8765`, register + sysinfo stub (LOCAL-MOCK-1 шаг 2).
+- `protocol/controller-ws.md` — handshake, events, запуск рядом с dealing-console, MVP limits.
 
 ## Decisions
 
