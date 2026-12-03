@@ -8,7 +8,7 @@
 
 ## Domain
 
-- Пока пусто. Ожидается: модули Goose / Handset, layout сетки, события кнопок.
+- `domain/module-layout.md` — сетка 1–6, L/R naming, DnD, sender Goose/Handset.
 
 ## Backend / protocol
 

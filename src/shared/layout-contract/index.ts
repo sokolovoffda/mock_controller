@@ -14,6 +14,7 @@ export {
   createDefaultLayout,
   getPositionLabels,
   moduleSender,
+  reorderSlots,
   resizeLayout,
   setSlotType,
 } from './positions.ts'

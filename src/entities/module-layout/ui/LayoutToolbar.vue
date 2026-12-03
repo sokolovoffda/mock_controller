@@ -43,7 +43,7 @@ const onColumnChange = (value: string | string[] | undefined) => {
       </ToggleGroupItem>
     </ToggleGroup>
     <span class="text-xs text-muted-foreground">
-      Click = pressed → released
+      Click = pressed → released · DnD за ⋮⋮
     </span>
   </div>
 </template>

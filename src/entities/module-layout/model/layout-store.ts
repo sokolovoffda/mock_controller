@@ -6,6 +6,7 @@ import {
   DEFAULT_COLUMN_COUNT,
   MAX_COLUMN_COUNT,
   MIN_COLUMN_COUNT,
+  reorderSlots,
   resizeLayout,
   setSlotType,
   type LayoutSnapshot,
@@ -44,6 +45,10 @@ export const useModuleLayoutStore = defineStore('module-layout', () => {
     layout.value = setSlotType(layout.value, slotId, type)
   }
 
+  const moveSlot = (fromIndex: number, toIndex: number) => {
+    layout.value = reorderSlots(layout.value, fromIndex, toIndex)
+  }
+
   watch(
     layout,
     (value) => {
@@ -61,5 +66,6 @@ export const useModuleLayoutStore = defineStore('module-layout', () => {
     maxColumnCount: MAX_COLUMN_COUNT,
     setColumnCount,
     updateSlotType,
+    moveSlot,
   }
 })

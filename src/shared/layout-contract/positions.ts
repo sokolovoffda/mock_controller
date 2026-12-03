@@ -73,4 +73,28 @@ export const setSlotType = (
   slots: snapshot.slots.map((slot) => (slot.id === slotId ? { ...slot, type } : slot)),
 })
 
+/** Перестановка слотов с пересчётом L/R labels по индексу в сетке. */
+export const reorderSlots = (
+  snapshot: LayoutSnapshot,
+  fromIndex: number,
+  toIndex: number,
+): LayoutSnapshot => {
+  if (fromIndex === toIndex) return snapshot
+  if (fromIndex < 0 || toIndex < 0) return snapshot
+  if (fromIndex >= snapshot.slots.length || toIndex >= snapshot.slots.length) return snapshot
+
+  const nextSlots = [...snapshot.slots]
+  const [moved] = nextSlots.splice(fromIndex, 1)
+  nextSlots.splice(toIndex, 0, moved)
+
+  const labels = getPositionLabels(snapshot.columnCount)
+  return {
+    ...snapshot,
+    slots: nextSlots.map((slot, index) => ({
+      ...slot,
+      positionLabel: labels[index] ?? slot.positionLabel,
+    })),
+  }
+}
+
 export const moduleSender = (slot: LayoutSlot): string => `${slot.type}_${slot.positionLabel}`

@@ -38,3 +38,17 @@
   - `.ai/tasks/LOCAL-MOCK-1/implementation_plan_1.md` шаг 2
 - **Open questions:**
   - рисовать ли Hub в UI сетки mock (сейчас только в modulesinfo)
+
+## [2026-12-03] task-update LOCAL-MOCK-1 step 5 layout DnD naming
+
+- **Type:** task-update
+- **Summary:** Зафиксированы L/R labels 1…6, DnD с пересчётом positionLabel/sender, persist layout.
+- **Updated pages:**
+  - `domain/module-layout.md`
+  - `index.md`
+  - `log.md`
+- **Sources:**
+  - `src/shared/layout-contract/positions.ts`
+  - `.ai/tasks/LOCAL-MOCK-1/implementation_plan_1.md` шаг 5
+- **Open questions:**
+  - рисовать ли Hub в UI-сетке
