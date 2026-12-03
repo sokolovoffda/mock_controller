@@ -1,0 +1,57 @@
+---
+description: graphify knowledge graph + .ai wiki dual memory
+alwaysApply: true
+---
+
+# Dual memory: wiki (domain) + graphify (code structure)
+
+This repo has two agent memory layers. Do not collapse them.
+
+## 1. `.ai/knowledge/wiki/` — domain / product / decisions
+
+Use first for:
+- domain rules (calls, PTT, pinned lines, devices, statuses);
+- product constraints and open questions;
+- architecture decisions and IPC/SIP contracts described in prose;
+- «как должно работать» / «что решили».
+
+Start from `.ai/knowledge/wiki/index.md`. Follow AGENTS.md wiki policy.
+
+## 2. `graphify-out/` — code structure graph (AST, local-only)
+
+`graphify-out/` is **gitignored**. Rebuild locally when missing:
+
+```bash
+graphify extract . --code-only && graphify cluster-only .
+```
+
+Graphify is **already in the dev pipeline** (commit hooks + this rule + AGENTS §7.5). That is settled.
+
+Use for:
+- «где в коде живёт X»;
+- imports / calls / impact between symbols;
+- shortest path A → B before a risky change;
+- FSD slice orientation when wiki points at a topic but not files.
+
+Commands (CLI `graphify` on PATH):
+- `graphify query "<question>"` — scoped subgraph
+- `graphify path "<A>" "<B>"` — dependency path
+- `graphify explain "<concept>"` — neighborhood of one concept
+
+Before broad Grep/Glob across `src/`, prefer a graphify query when `graphify-out/graph.json` exists.
+After graphify orients you, Read/Grep the specific files you need to edit.
+
+`GRAPH_REPORT.md` — only for broad architecture review, not for every question.
+
+If `graphify-out/graph.json` is missing: do not block work; use wiki + normal code search, then suggest rebuilding.
+
+## Update policy (do not rebuild on every edit)
+
+- **After commit** (`дальше` / git commit): post-commit hook refreshes the **code** graph (AST, free). No manual step.
+- **End of task** (`готово`): wiki checkpoint per AGENTS.md. Do **not** auto-run semantic `graphify update` for wiki unless the user asked — wiki is already read directly; semantic wiki→graph is an optional enrichment, not «enable Graphify in the pipeline».
+- **Mid-step / uncommitted WIP**: do **not** run `graphify update` after every file touch.
+
+## Priority with AGENTS.md
+
+User instruction > AGENTS.md > this rule > generic explore.
+Graphify does not replace `.ai` case/plan/wiki workflow.

@@ -1,0 +1,148 @@
+---
+description: Satel project workflow with .ai task memory and wiki
+alwaysApply: true
+---
+
+# Satel .ai Project Memory Workflow
+
+This repository uses `AGENTS.md` and `.ai/` as the source of truth for task planning, implementation steps, and project memory.
+
+## Priority
+
+When working in this repository, follow this priority order:
+
+1. Direct user instruction in the current chat.
+2. `AGENTS.md` in the repository root.
+3. Project rules in `.cursor/rules/`.
+4. Installed Cursor skills from `~/.cursor/skills/`.
+5. General coding conventions.
+
+If an installed Cursor skill conflicts with `AGENTS.md`, follow `AGENTS.md`.
+
+## Cursor AI skills integration
+
+Installed Satel Cursor AI skills may be used for:
+
+- Jira issue loading;
+- linked issue analysis;
+- TestRail context;
+- GitLab activity;
+- code review;
+- code simplification;
+- Figma analysis;
+- Jira comments;
+- worklog suggestions;
+- Confluence publishing.
+
+But these skills must not bypass the local `.ai` workflow.
+
+## Start task workflow
+
+When the user writes `начинаем`, `старт`, `start`, or provides a Jira issue key:
+
+1. Use Jira tools to determine and load the issue when available.
+2. Determine `WUI-XXXX` or the relevant issue key.
+3. Create or update `.ai/tasks/WUI-XXXX/case.md`.
+4. Read `.ai/knowledge/wiki/index.md` if it exists.
+5. Read only relevant wiki pages.
+6. Check `.ai/knowledge/wiki/product/open-questions.md` if the task touches unclear domain logic.
+7. Create a new `.ai/tasks/WUI-XXXX/implementation_plan_N.md`.
+8. Stop after the plan and wait for explicit user approval.
+
+Do not implement code immediately after creating the plan.
+
+## Implementation workflow
+
+After the user approves the plan:
+
+1. Implement only the current approved step.
+2. Do not implement future steps.
+3. Use minimal targeted patches.
+4. Preserve public contracts unless the approved step explicitly changes them.
+5. Run the relevant available check.
+6. Report:
+   - what changed;
+   - changed files;
+   - check result;
+   - commit message (= exact plan step heading, e.g. `Шаг 1: …`);
+   - that `дальше` will commit + push + run the next step.
+
+Stop and wait for an explicit user signal before the next step.
+
+## Commit and push policy
+
+**Signal «следующий шаг»** (`дальше`, `следующий шаг`, `шаг N`, `ok дальше`, etc.) when step M is done and has uncommitted changes:
+
+1. Treat step M as accepted.
+2. `git commit` step M changes (no `--no-verify`; never commit secrets / `.env`).
+3. Commit message = **exact plan step heading** (`Шаг M: …` as written under `##`). Do not paraphrase.
+4. `git push` current branch to `origin` (normal push, never force unless user explicitly asks).
+5. Then implement only the requested next step and stop again.
+
+Do **not** auto commit/push when:
+
+- the diff contains secrets or suspicious files;
+- the step card says **Коммит после шага: Нет**;
+- the user said «без коммита» / «не пушь» / «только локально».
+
+Approving the plan / starting Step 1 is **not** yet commit/push.
+
+On `готово` / `done`: if the last step still has uncommitted changes, commit + push with the same message rule, then do the done workflow below.
+
+Explicit `сделай коммит` / `запушь` still work immediately; commit message remains the plan step heading when the step is known.
+
+## Done workflow
+
+When the user writes `готово`, `done`, `завершил`, or `закончил`:
+
+1. Check the relevant `.ai/tasks/WUI-XXXX/case.md`.
+2. Check the latest implementation plan.
+3. Summarize actual changes.
+4. Update `.ai/knowledge/wiki/` only if stable long-living project knowledge appeared.
+5. Update `.ai/knowledge/wiki/index.md` and `.ai/knowledge/wiki/log.md` if wiki pages changed.
+6. Prepare Jira summary and test plan.
+7. Ask for confirmation before posting the Jira comment.
+8. Suggest worklog time if appropriate.
+
+## Wiki policy
+
+Update `.ai/knowledge/wiki/` only for stable knowledge:
+
+- domain rules;
+- call behavior;
+- device behavior;
+- statuses;
+- IPC contracts;
+- Electron/preload behavior;
+- SIP/WebRTC behavior;
+- architecture decisions;
+- product constraints;
+- repeated technical workflow.
+
+Do not update wiki for:
+
+- temporary debugging;
+- one-time environment issues;
+- small CSS-only fixes;
+- experiments;
+- intermediate assumptions.
+
+Every wiki update must include sources:
+- code path;
+- user clarification date;
+- Jira issue;
+- raw material path;
+- or explicit `Предположение`.
+
+## Raw materials
+
+Use `.ai/knowledge/raw/` for source materials:
+
+- Jira exports;
+- screenshots;
+- Figma notes;
+- meeting notes;
+- current implementation notes;
+- investigation dumps.
+
+Do not edit raw files unless the user explicitly asks.

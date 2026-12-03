@@ -1,0 +1,53 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# Feature Sliced Design (FSD) Guidelines
+
+## Основные принципы
+- **Слои (Layers)**: Приложение делится на строгие, однонаправленные слои: `app`, `pages`, `widgets`, `features`, `entities`, `shared`.
+- **Публичный API**: Каждый модуль (слой/слайс) должен иметь `index.ts` (public API) для реэкспорта только тех сущностей, которые разрешено использовать наружу.
+- **Относительные импорты запрещены**: Запрещены импорты вышележащих слоев и импорты между модулями одного слоя через относительные пути (`../`). Разрешены только абсолютные импорты через алиасы и импорты из public API.
+- **Изоляция**: Код внутри `features` и `entities` не должен знать о существовании `pages` и `app`.
+
+## Структура слоев (сверху вниз)
+
+1.  `app/` - Инициализация приложения, провайдеры, глобальные стили, routing.
+2.  `pages/` - Композиция сущностей, фич и виджетов для сборки страниц. Содержит только компоненты-страницы.
+3. `widgets/` - Композиция сущностей и фич для для сборки готовых компонентов.
+3.  `features/` - Бизнес-функциональность, привязанная к предметной области (например, `auth`, `user-profile`, `product-search`).
+4.  `entities/` Бизнес-сущности, не привязанные к конкретным страницам/фичам (например, `User`, `Product`, `Order`).
+5.  `shared/` - Переиспользуемый код, не связанный с бизнес-логикой (UI Kit, утилиты, API).
+
+## Правила для AI-ассистента
+
+### При создании нового кода:
+1.  **Определи слой**: Прежде чем писать код, спроси, к какому слою он относится.
+2.  **Следуй структуре**: Создавай файлы в соответствующих папках. Если папки нет - уточни, нужно ли ее создать.
+3.  **Публичный API**: Для любого нового модуля создавай `index.ts` файл, который реэкспортирует только разрешенные для внешнего использования сущности.
+4.  **Именование**: Используй четкие имена, отражающие принадлежность к слайсу (например, `UserCard` для entity `User`, `AuthForm` для feature `auth`).
+5.  **Крупный слайс ≠ простыня файлов**: если в одном слайсе (`shared/jssip`, большой feature и т.п.) больше ~7–8 файлов разной ответственности — раскладывай по подпапкам (`config/`, `ua/`, `calls/`, …). В корне слайса оставляй `index.ts`, `types` и тонкий фасад. Файлы — kebab-case; тесты рядом (`*.spec.ts`), фикстуры — `*.fixtures.ts`. Снаружи только public API слайса. Разбор `shared/jssip`: `.ai/knowledge/wiki/frontend/shared-jssip.md`.
+
+### При рефакторинге или ответах на вопросы:
+1.  **Анализируй импорты**: Следи, чтобы не было нарушений FSD. Если видишь импорт вида `../../../entities/user` из папки `features` - это ошибка.
+2.  **Предлагай алиасы**: Для абсолютных импортов предлагай использовать заранее настроенные алиасы (например, `@/shared/ui`, `@/entities/user`).
+
+### Пример правильной структуры для нового функционала "Поиск товаров":
+- `src/features/product-search/ui/ProductSearchBar/ProductSearchBar.tsx`
+- `src/features/product-search/index.ts` (реэкспортирует только `ProductSearchBar`)
+- `src/pages/catalog/ui/CatalogPage.tsx` (импортирует `ProductSearchBar` из `@/features/product-search`)
+
+### Пример НЕПРАВИЛЬНОГО импорта:
+```typescript
+// В файле `src/features/cart/ui/CartItem.tsx`
+// НЕПРАВИЛЬНО:
+import { Product } from '../../../entities/product'
+// ПРАВИЛЬНО (через алиас):
+import { Product } from '@/entities/product'
+
+## Import rule clarification
+
+- External imports between FSD slices must go through the target slice public API and alias, for example `@/widgets/quick-call-panel` or `@/entities/contact`.
+- Internal imports inside the same FSD slice may use direct local paths such as `./quick-call-contact-card-menu`.
+- Do not import a private path of the same slice through alias, for example `@/widgets/quick-call-panel/ui/...`; project ESLint treats that as `no-restricted-imports`.

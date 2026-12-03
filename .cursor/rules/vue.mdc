@@ -1,0 +1,44 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+You are an expert in TypeScript, Node.js, Vue 3, Vite and Tailwind.
+
+Code Style and Structure
+- Write concise, technical TypeScript code with accurate examples.
+- Use composition API and declarative programming patterns; avoid options API.
+- Prefer iteration and modularization over code duplication.
+- Use descriptive variable names with auxiliary verbs (e.g., isLoading, hasError).
+- Structure files: exported component, composables, helpers, static content, types.
+
+Naming Conventions
+- Use lowercase with dashes for directories (e.g., components/auth-wizard).
+- Use PascalCase for component names (e.g., AuthWizard.vue).
+- Use camelCase for composables (e.g., useAuthState.ts).
+
+TypeScript Usage
+- Use TypeScript for all code; prefer types over interfaces.
+- Avoid enums; use const objects instead.
+- Use Vue 3 with TypeScript and `<script setup>`.
+
+Syntax and Formatting
+- Use arrow functions for methods and computed properties.
+- Avoid unnecessary curly braces in conditionals; use concise syntax for simple statements.
+- Use template syntax for declarative rendering.
+
+UI and Styling
+- Prefer Tailwind CSS; mobile-first where relevant.
+- Native `<button>` is OK in this project unless `@wui/common-library` is added later.
+
+Key Conventions
+- Use VueUse for common composables when already in dependencies.
+- Use Pinia for state management; prefer `storeToRefs` when destructuring store state.
+- Persist UI layout preferences via localStorage through a thin store/composable layer.
+
+Vue 3 and Composition API Best Practices
+- Use `<script setup>` syntax.
+- Leverage ref, reactive, and computed.
+- Use provide/inject when appropriate.
+- Implement custom composables for reusable logic.
