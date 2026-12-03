@@ -12,7 +12,7 @@
 
 ## Backend / protocol
 
-- `protocol/controller-ws.md` — контракт с dealing-console (placeholder до плана).
+- `protocol/controller-ws.md` — mock WS `:8765`, register + sysinfo stub (LOCAL-MOCK-1 шаг 2).
 
 ## Decisions
 

@@ -23,3 +23,18 @@
 - **Sources:**
   - уточнение пользователя 2026-12-03
   - `.ai/tasks/LOCAL-MOCK-1/case.md`
+
+## [2026-12-03] task-update LOCAL-MOCK-1 step 2 protocol stub
+
+- **Type:** task-update
+- **Summary:** Черновик протокола mock: register accept, sysinfo/modulesinfo/netinfo stubs, LED no-op; запуск `npm run server`.
+- **Updated pages:**
+  - `protocol/controller-ws.md`
+  - `index.md`
+  - `log.md`
+- **Sources:**
+  - `server/*`
+  - dealing `src/shared/controller/`
+  - `.ai/tasks/LOCAL-MOCK-1/implementation_plan_1.md` шаг 2
+- **Open questions:**
+  - рисовать ли Hub в UI сетки mock (сейчас только в modulesinfo)

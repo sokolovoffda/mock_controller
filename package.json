@@ -5,18 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "server": "node --experimental-strip-types ./server/main.ts",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "ts:check": "vue-tsc --noEmit"
+    "ts:check": "vue-tsc --noEmit && tsc -p tsconfig.server.json --noEmit"
   },
   "dependencies": {
     "pinia": "^2.3.1",
     "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+    "vue-router": "^4.5.0",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.16",
-    "@types/node": "^22.13.10",
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-vue": "^5.2.1",
     "tailwindcss": "^4.1.16",
     "typescript": "~5.7.3",
