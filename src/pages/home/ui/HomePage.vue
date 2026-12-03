@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ModuleLayoutGrid } from '@/entities/module-layout'
+import { ModuleLayoutBoard } from '@/features/module-panel'
 </script>
 
 <template>
@@ -9,9 +9,9 @@ import { ModuleLayoutGrid } from '@/entities/module-layout'
         Mock Controller
       </h1>
       <p class="text-sm text-muted-foreground">
-        Layout 1–6 · Goose / Handset · sync to WS modulesinfo
+        Layout 1–6 · Goose / Handset · click → pressed/released
       </p>
     </header>
-    <ModuleLayoutGrid />
+    <ModuleLayoutBoard />
   </main>
 </template>

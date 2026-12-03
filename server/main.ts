@@ -1,26 +1,26 @@
 import { createServer } from 'node:http'
 
-import { WebSocketServer, type WebSocket } from 'ws'
+import { WebSocketServer } from 'ws'
 
+import { addClient, removeClient, broadcast } from './clients.ts'
+import { handleEventHttp } from './http-event.ts'
 import { handleLayoutHttp } from './http-layout.ts'
 import { handleIncomingMessage } from './message-handler.ts'
 
 const HOST = '127.0.0.1'
 const PORT = 8765
 
-const clients = new Set<WebSocket>()
-
-const sendJson = (socket: WebSocket, payload: Record<string, unknown>) => {
+const sendJson = (socket: { readyState: number, OPEN: number, send: (data: string) => void }, payload: Record<string, unknown>) => {
   if (socket.readyState !== socket.OPEN) return
   socket.send(JSON.stringify(payload))
 }
 
 const server = createServer(async (req, res) => {
-  const handled = await handleLayoutHttp(req, res)
-  if (handled) return
+  if (await handleLayoutHttp(req, res)) return
+  if (await handleEventHttp(req, res)) return
 
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
-  res.end('mock-controller: use WebSocket on this port or GET/PUT /layout')
+  res.end('mock-controller: WebSocket, GET/PUT /layout, POST /event')
 })
 
 const wss = new WebSocketServer({ server })
@@ -33,8 +33,8 @@ server.listen(PORT, HOST, () => {
 
 wss.on('connection', (socket, request) => {
   const remote = request.socket.remoteAddress ?? 'unknown'
-  clients.add(socket)
-  console.info(`[mock-controller] client connected (${remote}), total=${clients.size}`)
+  const total = addClient(socket)
+  console.info(`[mock-controller] client connected (${remote}), total=${total}`)
 
   socket.on('message', (data) => {
     const raw = typeof data === 'string' ? data : data.toString('utf8')
@@ -43,8 +43,8 @@ wss.on('connection', (socket, request) => {
   })
 
   socket.on('close', () => {
-    clients.delete(socket)
-    console.info(`[mock-controller] client disconnected, total=${clients.size}`)
+    const remaining = removeClient(socket)
+    console.info(`[mock-controller] client disconnected, total=${remaining}`)
   })
 
   socket.on('error', (error) => {
@@ -59,7 +59,6 @@ server.on('error', (error) => {
 
 const shutdown = () => {
   console.info('[mock-controller] shutting down')
-  for (const client of clients) client.close()
   wss.close()
   server.close(() => process.exit(0))
 }
@@ -67,7 +66,4 @@ const shutdown = () => {
 process.on('SIGINT', shutdown)
 process.on('SIGTERM', shutdown)
 
-/** Broadcast helper for later button events (step 4). */
-export const broadcast = (payload: Record<string, unknown>) => {
-  for (const client of clients) sendJson(client, payload)
-}
+export { broadcast }

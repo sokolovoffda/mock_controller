@@ -1,18 +1,12 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 
-import type { ModuleType } from '@/shared/layout-contract'
+import { LayoutToolbar, useModuleLayoutStore } from '@/entities/module-layout'
 
-import { useModuleLayoutStore } from '../model/layout-store'
-import LayoutToolbar from './LayoutToolbar.vue'
-import ModuleSlotCard from './ModuleSlotCard.vue'
+import ModulePanelCard from './ModulePanelCard.vue'
 
 const store = useModuleLayoutStore()
 const { slots, columnCount } = storeToRefs(store)
-
-const onChangeType = (slotId: string, type: ModuleType) => {
-  store.updateSlotType(slotId, type)
-}
 </script>
 
 <template>
@@ -22,11 +16,10 @@ const onChangeType = (slotId: string, type: ModuleType) => {
       class="grid min-h-0 flex-1 gap-3"
       :style="{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }"
     >
-      <ModuleSlotCard
+      <ModulePanelCard
         v-for="slot in slots"
         :key="slot.id"
         :slot="slot"
-        @change-type="(type) => onChangeType(slot.id, type)"
       />
     </div>
   </div>

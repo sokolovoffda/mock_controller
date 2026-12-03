@@ -1,3 +1,5 @@
+export * from './controller-events'
+export { pushControllerEvents } from './event-sync'
 export * from './layout-contract'
 export { pushLayoutToServer } from './layout-sync'
 export * from './ui'

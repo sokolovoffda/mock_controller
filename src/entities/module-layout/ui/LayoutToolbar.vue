@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia'
 
 import { useModuleLayoutStore } from '../model/layout-store'
-import { Button, ToggleGroup, ToggleGroupItem } from '@/shared/ui'
+import { ToggleGroup, ToggleGroupItem } from '@/shared/ui'
 
 const store = useModuleLayoutStore()
 const { columnCount } = storeToRefs(store)
@@ -42,13 +42,8 @@ const onColumnChange = (value: string | string[] | undefined) => {
         {{ option }}
       </ToggleGroupItem>
     </ToggleGroup>
-    <Button
-      variant="ghost"
-      size="sm"
-      class="text-muted-foreground"
-      disabled
-    >
-      DnD — later
-    </Button>
+    <span class="text-xs text-muted-foreground">
+      Click = pressed → released
+    </span>
   </div>
 </template>

@@ -34,6 +34,7 @@ Handshake stub:
 - `get` → `sysinfo:modulesinfo` / `sysinfo:netinfo` (`modulesinfo` из layout UI)
 - LED-команды (`animation` / `set_light` / `effect` / …) — ack / no-op
 - Layout sync: UI → `PUT http://127.0.0.1:8765/layout` (+ `data/layout.json`)
+- Button events: UI → `POST http://127.0.0.1:8765/event` → broadcast `model: event` (pressed→released; cradle pickup/hangup)
 
 UI: Vue 3 + Tailwind 4 + **shadcn-vue** (`src/shared/ui`).
 
