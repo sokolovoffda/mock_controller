@@ -6,10 +6,15 @@
 
 ```bash
 npm install
-npm run dev
+npm run dev:all
 ```
 
-UI: `http://127.0.0.1:5173`
+Одним процессом: UI Vite + WS mock.
+
+- UI: `http://127.0.0.1:5173`
+- Mock SODS: `ws://127.0.0.1:8765`
+
+По отдельности: `npm run dev` (только UI) и `npm run server` (только `:8765`).
 
 ## WebSocket mock (`:8765`)
 
@@ -23,17 +28,14 @@ Mock **заменяет** SODS: поднимает WebSocket **server** на `ws
 # — сессию нужно закрыть / убрать -L 8765
 ```
 
-Запуск сервера:
-
-```bash
-npm run server
-```
-
 Handshake stub:
 - `model: register` → `register_answer` / `accept_registration`
 - `get_version` → `sysinfo:sysinfo`
-- `get` → `sysinfo:modulesinfo` / `sysinfo:netinfo`
+- `get` → `sysinfo:modulesinfo` / `sysinfo:netinfo` (`modulesinfo` из layout UI)
 - LED-команды (`animation` / `set_light` / `effect` / …) — ack / no-op
+- Layout sync: UI → `PUT http://127.0.0.1:8765/layout` (+ `data/layout.json`)
+
+UI: Vue 3 + Tailwind 4 + **shadcn-vue** (`src/shared/ui`).
 
 ## Проверки
 

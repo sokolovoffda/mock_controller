@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { ModuleLayoutGrid } from '@/entities/module-layout'
 </script>
 
 <template>
-  <main class="flex min-h-full items-center justify-center bg-slate-950 text-slate-100">
-    <div class="text-center">
-      <h1 class="text-2xl font-semibold tracking-tight">Mock Controller</h1>
-      <p class="mt-2 text-sm text-slate-400">
-        Scaffold ready. Goose / Handset UI — next steps.
+  <main class="min-h-full bg-background text-foreground">
+    <header class="border-b px-4 py-3">
+      <h1 class="text-lg font-semibold tracking-tight">
+        Mock Controller
+      </h1>
+      <p class="text-sm text-muted-foreground">
+        Layout 1–6 · Goose / Handset · sync to WS modulesinfo
       </p>
-    </div>
+    </header>
+    <ModuleLayoutGrid />
   </main>
 </template>

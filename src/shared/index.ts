@@ -1,1 +1,3 @@
-// Shared public API placeholder (utilities, UI kit, protocol helpers — later steps).
+export * from './layout-contract'
+export { pushLayoutToServer } from './layout-sync'
+export * from './ui'

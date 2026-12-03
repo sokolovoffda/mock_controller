@@ -1,5 +1,8 @@
+import { createServer } from 'node:http'
+
 import { WebSocketServer, type WebSocket } from 'ws'
 
+import { handleLayoutHttp } from './http-layout.ts'
 import { handleIncomingMessage } from './message-handler.ts'
 
 const HOST = '127.0.0.1'
@@ -12,10 +15,19 @@ const sendJson = (socket: WebSocket, payload: Record<string, unknown>) => {
   socket.send(JSON.stringify(payload))
 }
 
-const wss = new WebSocketServer({ host: HOST, port: PORT })
+const server = createServer(async (req, res) => {
+  const handled = await handleLayoutHttp(req, res)
+  if (handled) return
 
-wss.on('listening', () => {
-  console.info(`[mock-controller] WS server listening on ws://${HOST}:${PORT}`)
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
+  res.end('mock-controller: use WebSocket on this port or GET/PUT /layout')
+})
+
+const wss = new WebSocketServer({ server })
+
+server.listen(PORT, HOST, () => {
+  console.info(`[mock-controller] HTTP+WS listening on http://${HOST}:${PORT}`)
+  console.info(`[mock-controller] WebSocket: ws://${HOST}:${PORT}`)
   console.info('[mock-controller] Stop any ssh -L 8765:... forward before using this mock.')
 })
 
@@ -40,7 +52,7 @@ wss.on('connection', (socket, request) => {
   })
 })
 
-wss.on('error', (error) => {
+server.on('error', (error) => {
   console.error('[mock-controller] server error', error)
   process.exitCode = 1
 })
@@ -48,7 +60,8 @@ wss.on('error', (error) => {
 const shutdown = () => {
   console.info('[mock-controller] shutting down')
   for (const client of clients) client.close()
-  wss.close(() => process.exit(0))
+  wss.close()
+  server.close(() => process.exit(0))
 }
 
 process.on('SIGINT', shutdown)

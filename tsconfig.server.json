@@ -12,5 +12,6 @@
     "noUnusedParameters": true,
     "types": ["node"]
   },
-  "include": ["server/**/*.ts"]
+  "include": ["server/**/*.ts", "src/shared/layout-contract/**/*.ts"]
 }
+

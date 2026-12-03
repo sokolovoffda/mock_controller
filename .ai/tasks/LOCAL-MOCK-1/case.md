@@ -9,7 +9,7 @@
 - В слотах: **Goose** и/или **Handset** (вперемешку), DnD смена мест.
 - Клик по кнопке модуля → событие нажатия в dealing-console так же, как от реального SODS.
 - Пока только **в одну сторону**: mock → console (кнопки). LED/обратная связь — позже.
-- Стек: Vue 3 + Vite + Pinia + localStorage; FSD; workflow как в dealing-console-ui (`AGENTS.md`).
+- Стек: Vue 3 + Vite + Pinia + localStorage; FSD; UI — **Tailwind + shadcn-vue**; workflow как в dealing-console-ui (`AGENTS.md`).
 
 ## Уточнения пользователя
 
@@ -24,6 +24,7 @@
 7. Кнопки: пока простые нажатия (pressed → released подряд), без hold/PTT-gestures.
 8. Номер Jira нет — кейс `LOCAL-MOCK-1`.
 9. Сначала правила в репо, затем план.
+10. UI-kit: **shadcn-vue + Tailwind** (не `@wui/common-library`). Подключение/базовые компоненты — в рамках шага 3 вместе с layout UI.
 
 ## Ограничения
 

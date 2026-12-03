@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
-import { stubModulesinfo, stubNetinfo, stubSysinfoVersions } from './stubs.ts'
+import { getModulesinfoFromLayout } from './layout-state.ts'
+import { stubNetinfo, stubSysinfoVersions } from './stubs.ts'
 import type { IncomingCommandMessage, IncomingControllerMessage, IncomingRegisterMessage } from './types.ts'
 
 const PROTOCOL_VERSION = '1.0'
@@ -59,7 +60,7 @@ const resolveCommandReturnValue = (command: IncomingCommandMessage): unknown => 
     return stubNetinfo
 
   if (command.name === 'get' && command.target === 'sysinfo:modulesinfo')
-    return stubModulesinfo
+    return getModulesinfoFromLayout()
 
   if (LED_COMMAND_NAMES.has(command.name))
     return {}

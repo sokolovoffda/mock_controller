@@ -35,18 +35,18 @@
 - **Коммит после шага:** Да
 - **Нужно ли обновить project wiki:** Да — `protocol/controller-ws.md` (черновик)
 
-## Шаг 3: Layout store — 1…6 слотов, типы Goose/Handset, localStorage
+## Шаг 3: Layout store + shadcn-vue/Tailwind — 1…6 слотов Goose/Handset
 
-- **Описание:** Pinia store: `columnCount` (1–6), массив слотов `{ id, type: 'goose'|'handset', positionLabel }` (позиции вроде `L1`/`R1`… согласованные с `handset_*` / `goose_*` sender). Равномерная CSS-сетка. Persist в localStorage. Смена числа колонок пересобирает/обрезает слоты без потери порядка где возможно. `modulesinfo` на сервере читает тот же снимок layout (через shared module или IPC/file/HMR bridge — выбрать простой вариант: in-process server импортирует store-снимок / JSON file sync).
-- **Файлы для изменений:** `src/entities/module-layout/*` (или `features/layout`), UI picker числа колонок
-- **Ожидаемый результат:** выбор 1–6 колонок сохраняется после reload; равная ширина колонок.
-- **Проверка:** ручной reload; unit на reduce/expand слотов (по согласованию позже).
+- **Описание:** Подключить **shadcn-vue** поверх уже стоящего Tailwind 4 (`components.json`, `src/shared/ui/*`, утилита `cn`, базовые примитивы под layout: Button / Select или ToggleGroup / Card — по необходимости). Pinia store: `columnCount` (1–6), массив слотов `{ id, type: 'goose'|'handset', positionLabel }` (позиции `L1`/`R1`… под `handset_*` / `goose_*` sender). Равномерная CSS-сетка на Tailwind. Persist в localStorage. Смена числа колонок пересобирает/обрезает слоты без потери порядка где возможно. UI picker колонок и слотов — на shadcn-компонентах. `modulesinfo` на сервере читает тот же снимок layout (простой bridge: JSON file sync / shared snapshot — выбрать минимальный вариант).
+- **Файлы для изменений:** `components.json`, `src/shared/ui/*`, `src/entities/module-layout/*` (или `features/layout`), HomePage / layout UI, deps shadcn-vue (radix-vue / reka-ui, class-variance-authority, clsx, tailwind-merge — по CLI), `server` stub modules ← layout snapshot
+- **Ожидаемый результат:** shadcn-компоненты собираются; выбор 1–6 колонок сохраняется после reload; равная ширина колонок.
+- **Проверка:** `npm run build` / `npm run dev`; ручной reload layout; unit на reduce/expand слотов — позже по согласованию.
 - **Коммит после шага:** Да
 - **Нужно ли обновить project wiki:** Нет
 
 ## Шаг 4: UI модулей Handset/Goose + клик → pressed/released
 
-- **Описание:** отрисовать панели кнопок Handset (цифры, answer/decline, mute, cradle-эквивалент если нужен UI) и Goose (Speak + line keys 1–9 по контракту dealing). Клик = `pressed` затем `released` с корректными `sender`/`target`/`uid`/`timestamp`/`version`. Сервер бродкастит `model: event` всем зарегистрированным клиентам (dealing-console).
+- **Описание:** отрисовать панели кнопок Handset (цифры, answer/decline, mute, cradle-эквивалент если нужен UI) и Goose (Speak + line keys 1–9 по контракту dealing) на **shadcn-vue + Tailwind** (кнопки/карточки из `shared/ui`). Клик = `pressed` затем `released` с корректными `sender`/`target`/`uid`/`timestamp`/`version`. Сервер бродкастит `model: event` всем зарегистрированным клиентам (dealing-console).
 - **Файлы для изменений:** `src/entities/handset-module/*`, `src/entities/goose-module/*` или `features/module-panel/*`, wiring в page, server broadcast
 - **Ожидаемый результат:** клик в mock → в dealing-console срабатывает тот же handler, что с железа (открытие карточки / DTMF / line key — по сценарию).
 - **Проверка:** smoke с dealing-console на ПК (трубка: цифра/ответ; goose: speak/line key).
